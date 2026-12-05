@@ -598,7 +598,7 @@ SMODS.Joker {
 	add_to_deck = function(self, card, from_debuff)
 		G.GAME.bankrupt_at = G.GAME.bankrupt_at - card.ability.extra.gold_bankrupt_at
 
-		if card.ability.gold.sticker >= 6 and not from_debuff then
+		if card.ability.extra.sticker >= 6 and not from_debuff then
 			SMODS.change_free_rerolls(5)
 		end
 
