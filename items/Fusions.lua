@@ -18,6 +18,11 @@ SMODS.Joker {
 		return {}
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.setting_blind then
 			local splishcard = create_card("Joker", G.jokers, nil, nil, nil, nil, "j_splash")
 			splishcard:add_to_deck()
@@ -51,6 +56,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.mult } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play then
 			if card_is_splashed(context.other_card) == true then
 				return {
@@ -86,6 +96,11 @@ SMODS.Joker {
 		return { vars = { card.ability.mult } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.joker_main and next(context.poker_hands['Pair']) then
 			return {
 				mult = card.ability.mult
@@ -138,6 +153,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.min, card.ability.extra.max } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play then
 			if card_is_splashed(context.other_card) == true then
 				return {
@@ -175,6 +195,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.xmult, card.ability.extra.fails, new_numerator, new_denominator } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play then
 			if card_is_splashed(context.other_card) then
 				card.ability.extra.fails = card.ability.extra.fails + 1
@@ -214,6 +239,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.xmult, card.ability.extra.modifier } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.before then
 			card.ability.extra.tally = 0
 			for index, value in ipairs(G.play.cards) do
@@ -263,6 +293,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.base_mult, card.ability.extra.increase, card.ability.extra.base_mult / math.max((G.GAME.current_round.discards_left or 1), 1) } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play then
 			if card_is_splashed(context.other_card) == true then
 				card.ability.extra.base_mult = card.ability.extra.base_mult + card.ability.extra.increase
@@ -307,6 +342,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.mult, card.ability.extra.chips, card.ability.extra.xmult } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play then
 			if context.other_card:get_id() == 14
 				and context.other_card.config.center ~= G.P_CENTERS.c_base
@@ -353,6 +393,11 @@ SMODS.Joker {
 		return { vars = { card.ability.mult, card.ability.increase } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.before then
 			rb_resetflag = false
 		end
@@ -400,6 +445,11 @@ SMODS.Joker {
 	end,
 	ability_name = "raft",
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play then
 			context.other_card.ability.perma_bonus = context.other_card.ability.perma_bonus or 0
 			context.other_card.ability.perma_bonus = context.other_card.ability.perma_bonus + card.ability.extra
@@ -446,6 +496,11 @@ SMODS.Joker {
 	pos = { x = 0, y = 5 },
 	ability_name = "Beach Ball",
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play then
 			if card_is_splashed(context.other_card) and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit and SMODS.pseudorandom_probability(card, 'penile', 1, card.ability.extra.odds, 'tsun_beach_ball') then
 				G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
@@ -483,6 +538,11 @@ SMODS.Joker {
 	pos = { x = 1, y = 5 },
 	ability_name = "Dihydrogen Monoxide",
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play and
 			(context.other_card:get_id() == 2 or
 				context.other_card:get_id() == 3 or
@@ -532,6 +592,11 @@ SMODS.Joker {
 	pos = { x = 2, y = 6 },
 	ability_name = "Lunar Tides",
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play then
 			if context.other_card:get_id() == 12 then
 				return {
@@ -584,6 +649,11 @@ SMODS.Joker {
 	pos = { x = 0, y = 6 },
 	ability_name = "Watering Can",
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.scoring_hand and context.joker_main then
 			local suits = {
 				['Hearts'] = 0,
@@ -668,13 +738,16 @@ SMODS.Joker {
 		for k, v in pairs(G.playing_cards) do
 			if v:get_id() == 9 then
 				bonus = bonus + card.ability.extra.moneys
-				--print("found a nine")
 			end
 		end
-		--print(tostring(bonus))
 		if bonus > 0 then return bonus end
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if G.playing_cards then
 			card.ability.extra.nines = 0
 			for k, v in pairs(G.playing_cards) do
@@ -724,6 +797,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.mult, card.ability.extra.tosplash, card.ability.extra.splashed } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.joker_main then
 			return {
 				mult = card.ability.extra.mult,
@@ -802,6 +880,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.xmult, card.ability.extra.increase, new_numerator, new_denominator } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.before then
 			for index, card2 in ipairs(context.full_hand) do
 				if card_is_splashed(card2) then
@@ -876,6 +959,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.xmult } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.joker_main then
 			return {
 				x_mult = math.max(1, card.ability.extra.xmult * (G.GAME.starting_params.play_limit - #G.play.cards))
@@ -911,8 +999,13 @@ SMODS.Joker {
 	ability_name = "Reflection",
 	---thanks again Eremel
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.joker_main then
-			-- calculate the number of club/non-club pairs
+			-- find the number of club/non-club pairs
 			local clubs_count = 0
 			local non_clubs_count = 0
 
@@ -968,6 +1061,11 @@ SMODS.Joker {
 		return { vars = { numerator, denominator } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.before then
 			card.ability.extra.numerator_bonus = 0
 			for index, value in ipairs(G.play.cards) do
@@ -1009,6 +1107,11 @@ SMODS.Joker {
 	attributes = { "passive", "extra_scored_cards", "xmult", "scaling", "skip" },
 	pos = { x = 5, y = 7 },
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.joker_main then
 			return {
 				message = localize { type = 'variable', key = 'a_xmult', vars = { card.ability.extra.x_mult } },
@@ -1068,6 +1171,11 @@ SMODS.Joker {
 	config = { extra = 1 },
 	ability_name = "webbed_feet",
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.repetition and context.cardarea == G.play and context.other_card:is_face() then
 			if card_is_splashed(context.other_card) == true then
 				if context.other_card:is_face() then
@@ -1125,6 +1233,11 @@ SMODS.Joker {
 		G.GAME.bankrupt_at = G.GAME.bankrupt_at + card.ability.extra
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play and G.GAME.dollars < to_big(0) then
 			if card_is_splashed(context.other_card) == true and G.GAME.dollars < to_big(0) and context.other_card then
 				return {
@@ -1160,6 +1273,11 @@ SMODS.Joker {
 		return { vars = { card.ability.triggers, card.ability.triggersmax } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.setting_blind then
 			ease_hands_played(3)
 			ease_discard(-G.GAME.round_resets.discards)
@@ -1207,6 +1325,11 @@ SMODS.Joker {
 	cost = 15,
 	config = { extra = { fired = "Korsica", pun_missed = "Flamethrower", next_time = true } },
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.before and not context.blueprint then
 			local flagged = false
 			for index, value in ipairs(G.play.cards) do
@@ -1253,6 +1376,11 @@ SMODS.Joker {
 		G.hand:change_size(card.ability.handsize)
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play then
 			if card_is_splashed(context.other_card) then
 				return {
@@ -1288,6 +1416,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.x_mult, card.ability.extra.reduction } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play and not context.blueprint then
 			if card_is_splashed(context.other_card) == true then
 				card.ability.extra.x_mult = card.ability.extra.x_mult - card.ability.extra.reduction
@@ -1334,6 +1467,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.before then
 			Firstflag = false
 		end
@@ -1396,6 +1534,11 @@ SMODS.Joker {
 		card.ability.extra.plussuit, card.ability.extra.minussuit = tsun_randsuit(2)
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play then
 			if not context.other_card:is_suit(card.ability.extra.minussuit) then
 				return {
@@ -1439,6 +1582,11 @@ SMODS.Joker {
 		return {}
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.setting_blind then
 			if #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
 				G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
@@ -1501,6 +1649,11 @@ SMODS.Joker {
 	pos = { x = 5, y = 2 },
 	ability_name = "Toaster",
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.repetition and context.cardarea == G.play and
 			(context.other_card:get_id() == 2 or
 				context.other_card:get_id() == 3 or
@@ -1597,6 +1750,11 @@ SMODS.Joker {
 	end,
 	ability_name = "Surfboard",
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.hand and not context.end_of_round then
 			if context.other_card:is_suit('Clubs', nil, true) or context.other_card:is_suit('Spades', nil, true) then
 				if context.other_card.debuff then
@@ -1653,6 +1811,11 @@ SMODS.Joker {
 		end
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.before then
 			for k, v in ipairs(G.play.cards) do
 				if v.config.center == G.P_CENTERS.m_steel then
@@ -1723,6 +1886,11 @@ SMODS.Joker {
 		end
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.before then
 			for index, value in ipairs(G.play.cards) do
 				if value.config.center == G.P_CENTERS.m_gold then
@@ -1784,6 +1952,11 @@ SMODS.Joker {
 		end
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.before and (next(context.poker_hands['Two Pair']) or next(context.poker_hands['Full House'])) and not context.blueprint then
 			card.ability.extra.mult = card.ability.extra.mult + card.ability.extra.mult_gain
 			if next(context.poker_hands['Two Pair']) and #G.play.cards == 5 then
@@ -1828,20 +2001,38 @@ FusionJokers.fusions:register_fusion {
 
 SMODS.Joker {
 	key = "snowman",
-	unlocked = false,
+	unlocked = true,
+	discovered = true,
 	blueprint_compat = false,
 	atlas = 'Tsunami',
-	attributes = { "passive" },
-	rarity = 2,
-	cost = 5,
+	attributes = { "passive", "shop", "Joker" },
+	rarity = "fusion",
+	cost = 18,
 	pos = { x = 6, y = 5 },
-
+	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
+		if context.modify_shop_card then
+			local temp_table = Tsunami.has_splash_fusion(context.card)
+			if temp_table and temp_table[1] == true then
+				context.card:set_ability(temp_table[2])
+				context.card:set_cost()
+				card:juice_up()
+				card_eval_status_text(card, 'extra', nil, nil, nil,
+					{ message = localize('b_fuse'), colour = G.C.BLUE })
+			end
+		end
+	end,
 }
+
 FusionJokers.fusions:register_fusion {
 	jokers = {
 		{ name = "j_splash" },
 		{ name = "j_ring_master" },
-	}, cost = 12, result_joker = "j_tsun_snowman"
+	}, cost = 14, result_joker = "j_tsun_snowman"
 }
 
 local smods_showman_ref = SMODS.showman
@@ -1869,6 +2060,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.chip_gain, card.ability.extra.chips, card.ability.extra.mult_gain, card.ability.extra.mult } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.before then
 			local upgrade = false
 			for index, value in ipairs(G.play.cards) do
@@ -1920,6 +2116,11 @@ SMODS.Joker {
 		info_queue[#info_queue + 1] = G.P_CENTERS.m_stone
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.before then
 			for index, value in ipairs(G.play.cards) do
 				value.cut = false
@@ -1969,6 +2170,11 @@ SMODS.Joker {
 	---if you know you know
 	config = { chancecount = 2, extra = { GET_TO_USE_THESE = true, quip = "TRY AND DODGE THIS!" } },
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.before then
 			local hit = false
 			for index, value in ipairs(G.play.cards) do
@@ -2028,6 +2234,11 @@ SMODS.Joker {
 		card.ability.suit = tsun_randsuit(1)
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.end_of_round and context.main_eval and not context.blueprint then
 			card.ability.suit = tsun_randsuit(1)
 		end
@@ -2077,6 +2288,11 @@ SMODS.Joker {
 		end
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.individual and context.cardarea == G.play then
 			if context.other_card.config.center ~= G.P_CENTERS.c_base and not context.other_card.debuff and not context.other_card.vampired then
 				return {
@@ -2123,6 +2339,11 @@ SMODS.Joker {
 		return { vars = { card.ability.xmult, card.ability.dollars } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.joker_main and G.GAME.hands[context.scoring_name] and G.GAME.hands[context.scoring_name].played_this_round > 1 then
 			return {
 				xmult = card.ability.xmult
@@ -2172,6 +2393,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.Xmult_gain, card.ability.extra.x_mult } }
 	end,
 	calculate = function(self, card, context)
+		if context.modify_scoring_hand and not context.blueprint then
+			return {
+				add_to_hand = true
+			}
+		end
 		if context.before and not context.blueprint then
 			local reset = false
 			local play_more_than = (G.GAME.hands[context.scoring_name].played or 0)

@@ -166,7 +166,6 @@ SMODS.Consumable {
 						end
 					end
 				elseif numhighlight >= 3 then
-					print("3 or more")
 					while finished_flag == false do
 						selected = pseudorandom_element(Tsunami.splash_materials, "MEMORIZED")
 						if selected.rarity == 2 then
@@ -177,13 +176,11 @@ SMODS.Consumable {
 						end
 					end
 				else
-					print("less than 3")
 					while finished_flag == false do
 						selected = pseudorandom_element(Tsunami.splash_materials, "YEAH YEAH YEAH YEAH YEAH YEAH YEAH")
 						if selected.rarity == 1 then
 							finished_flag = true
 							if numhighlight >= 2 then
-								print("2")
 								edition_flag = true
 							end
 						end

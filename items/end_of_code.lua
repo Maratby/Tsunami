@@ -18,6 +18,11 @@ G.E_MANAGER:add_event(Event({
 	end
 }))
 
+---This registers every card that can fuse with Splash to a table, but respects the Exclusionlist table.
+Tsunami.register_splash_fusions()
+
+
+---This has to be here for the gradient color to work. Don't ask me why. I have no idea.
 SMODS.Rarity {
 	key = "tsun_gold_legendary",
 	default_weight = 0,

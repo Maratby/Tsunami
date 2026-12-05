@@ -19,6 +19,11 @@ if Tsun_has_Morefluff then
             return { vars = { card.ability.dollars, card.ability.dollars2 } }
         end,
         calculate = function(self, card, context)
+            if context.modify_scoring_hand and not context.blueprint then
+                return {
+                    add_to_hand = true
+                }
+            end
             card.ability.dollars2 = card.ability.dollars * 10
             if context.before then
                 if string.find(string.lower(G.PROFILES[G.SETTINGS.profile].name), "marie") then

@@ -445,8 +445,8 @@ return {
 				["name"] = "Purple Stake",
 				["text"] = {
 					"{C:attention}+1{} Shop Slot",
-					"{C:attention}+1{} Pack",
-					"in Shop"
+					"{C:attention}+1{} Pack in Shop",
+					"{C:money}+5 Free Rerolls,",
 				},
 			},
 			["goldyosuke_orangestake"] = {
@@ -483,8 +483,8 @@ return {
 			["goldrise_greenstake"] = {
 				["name"] = "Green Stake",
 				["text"] = {
-					"{C:attention}+5{} {C:money}Free Rerolls{}",
-					"per {C:attention}Shop"
+					"Removed effect;",
+					"will replace soon!"
 				},
 			},
 			["goldrise_blackstake"] = {
@@ -509,11 +509,9 @@ return {
 			["goldrise_purplestake"] = {
 				["name"] = "Purple Stake",
 				["text"] = {
-					"Retrigger played",
-					"{C:attention}Wild Cards",
-					"once for each",
-					"{C:attention}4th{}{C:inactive}[#2#/#3#] skipped Blind",
-					"{C:inactive}(#1# retriggers)"
+					"Grant a random",
+					"{C:dark_edition}Permanent Buff",
+					"when fused",
 				},
 			},
 			["goldrise_orangestake"] = {
@@ -886,6 +884,17 @@ return {
 					"{C:red}+#1#{} Mult for each {C:attention}Ace{}, {C:attention}2{}, {C:attention}3{}, {C:attention}5{}, or {C:attention}8{}",
 					"in the scoring hand",
 					"{s:0.7}{C:inactive}(Fibonacci + Splash){}",
+				},
+			},
+			["j_tsun_snowman"] = {
+				["name"] = "Snowman",
+				["text"] = {
+					"Every {C:attention}played card {}counts in scoring",
+					"{C:attention}Joker{}, {C:tarot}Tarot{}, {C:planet}Planet{}, and {C:spectral}Spectral{}",
+					"cards may appear multiple times",
+					"{C:attention}Shop Jokers{} are automatically",
+					"{C:money}fused{} with {C:blue}Splash{} {C:inactive}(when possible)",
+					"{s:0.7}{C:inactive}(Showman + Splash){}",
 				},
 			},
 			["j_tsun_webbed_feet"] = {

@@ -25,6 +25,11 @@ SMODS.Joker {
 		end
 	end,
 	calculate = function(self, card, context)
+        if context.modify_scoring_hand and not context.blueprint then
+            return {
+                add_to_hand = true
+            }
+        end
 		if context.destroying_card then
 			if context.destroying_card:is_face() and card_is_splashed(context.destroying_card) then
 				card_eval_status_text(card, 'extra', nil, nil, nil,
@@ -85,6 +90,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra } }
 	end,
 	calculate = function(self, card, context)
+        if context.modify_scoring_hand and not context.blueprint then
+            return {
+                add_to_hand = true
+            }
+        end
 		if context.other_joker then
 			if (context.other_joker.config.center.mod and context.other_joker.config.center.mod.id == "Tsunami")
 				or ((context.other_joker.config.center.key == "j_splash" or context.other_joker.config.center.key == "j_evo_ripple")) then
@@ -142,6 +152,11 @@ SMODS.Joker {
 		end
 	end,
 	calculate = function(self, card, context)
+        if context.modify_scoring_hand and not context.blueprint then
+            return {
+                add_to_hand = true
+            }
+        end
 		if context.before then
 			for index, value in ipairs(G.play.cards) do
 				if card_is_splashed(value) == true then
@@ -219,6 +234,11 @@ SMODS.Joker {
 		end
 	end,
 	calculate = function(self, card, context)
+        if context.modify_scoring_hand and not context.blueprint then
+            return {
+                add_to_hand = true
+            }
+        end
 		if context.end_of_round and context.beat_boss then
 			card.ability.extra.bossblind = true
 		else
@@ -537,6 +557,11 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.copies, new_numerator, new_denominator } }
 	end,
 	calculate = function(self, card, context)
+        if context.modify_scoring_hand and not context.blueprint then
+            return {
+                add_to_hand = true
+            }
+        end
 		if context.ending_shop then
 			---Using the code from Incantation's take_ownership patch for Perkeo if Incantation is loaded
 			for i = 1, card.ability.extra.copies do
