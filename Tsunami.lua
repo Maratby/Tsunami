@@ -296,23 +296,26 @@ Splashkeytable2 = {}
 Tsunami.register_splash_fusions = function()
 	for index, value in ipairs(FusionJokers.fusions) do
 		if value.jokers[1].name == "j_splash" then
-			if Tsunami.table_contains(Splashvouchertable, value.jokers[2].name) == false then
-				table.insert(Splashkeytable2, value.jokers[2].name)
+			if Tsunami.table_contains(Splashkeytable2, value.jokers[2].name) == false then
 				if Tsunami.table_contains(Exclusionlist, value.jokers[2].name) == false then
-					table.insert(Splashvouchertable, value.jokers[2].name)
+					table.insert(Splashkeytable2, value.jokers[2].name)
+					if Tsunami.table_contains(Exclusionlist, value.result_joker) == false then
+						table.insert(Splashvouchertable, value.result_joker)
+					end
 				end
 			end
 		end
 		if value.jokers[2].name == "j_splash" then
-			if Tsunami.table_contains(Splashvouchertable, value.jokers[1].name) == false then
-				table.insert(Splashkeytable2, value.jokers[1].name)
+			if Tsunami.table_contains(Splashkeytable2, value.jokers[1].name) == false then
 				if Tsunami.table_contains(Exclusionlist, value.jokers[1].name) == false then
-					table.insert(Splashvouchertable, value.jokers[1].name)
+					table.insert(Splashkeytable2, value.jokers[1].name)
+					if Tsunami.table_contains(Exclusionlist, value.result_joker) == false then
+						table.insert(Splashvouchertable, value.result_joker)
+					end
 				end
 			end
 		end
 	end
-	return { false, "j_splash" }
 end
 
 ---List of fusion materials to be excluded from calculation for the Polymorph Spectral
